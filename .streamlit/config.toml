@@ -1,0 +1,15 @@
+# Teslim edilen uygulama için Streamlit ayarları (açılışı hızlandırır)
+
+[server]
+# Streamlit varsayılan olarak yüklü tüm modüllerin (PyTorch'un binlerce dosyası dahil) değişikliklerini izler;
+# Windows'ta / OneDrive klasöründe bu, açılışı ciddi biçimde yavaşlatır. Kod düzenlenmeyeceği için kapalı.
+fileWatcherType = "none"
+runOnSave = false
+
+[browser]
+# Açılışta Streamlit'e kullanım istatistiği gönderilmesin (internete bağlanmayı beklemesin)
+gatherUsageStats = false
+
+[client]
+# "Deploy" gibi geliştirici menülerini gizler
+toolbarMode = "minimal"
