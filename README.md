@@ -94,11 +94,6 @@ Python 3.9 ve transformers 4.57 ile test edildi.
 
 Hedef kelimeler için etiketli, erişilebilir hazır bir Türkçe veri seti bulunamadığından veri seti bu proje kapsamında oluşturuldu. **Cümleler Gemini ve ChatGPT ile üretildi**; kişisel bilgi içermez. Nihai veri seti `new_veri_seti_v4_tgt.csv`: 1.405 satır, 1.173 farklı cümle, 21 anlam etiketi. Bir cümle birden fazla hedef kelime içerebildiği için eğitim/test bölmesi cümle bazlı gruplu yapılır (`veri_bolme.py`).
 
-## Üretken yapay zekâ kullanımı
-
-- **Gemini, ChatGPT:** veri setindeki cümlelerin üretilmesi.
-- **Claude (Anthropic):** kod inceleme ve hata ayıklama, veri temizleme ve gruplu bölme betikleri, test betikleri ve test cümleleri, arayüz iyileştirmeleri, README, rapor grafikleri ve rapor taslağı.
-
 ## Kaynaklar
 
 - BERTurk: Schweter, S. (2020), `dbmdz/bert-base-turkish-cased` (Hugging Face)
