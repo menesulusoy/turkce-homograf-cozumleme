@@ -25,14 +25,16 @@ Türkçe metinlerdeki eş yazımlı (homograf) ve çok anlamlı kelimelerin anla
 
 | Değerlendirme | Sonuç |
 |---|---|
-| Benchmark (269 satır, cümle bazlı gruplu bölme) – Kural tabanlı | %58.74 |
-| Benchmark – Saf BERTurk Target-Span | **%99.63** (Macro F1 %99.65) |
-| Benchmark – Hibrit | **%99.63** |
-| Kör test: veri setinde olmayan 28 cümle, 32 kelime (ilk ölçüm) | **%90.6** |
-| Görülmemiş Set 1: 50 cümle, 66 kelime | %98.5 |
+| Benchmark (269 doğrulama örneği, hedefler önceden işaretli) – Kural tabanlı | %58.74 |
+| Benchmark – Saf BERTurk Target-Span | **%99.63** (268/269, Macro F1 %99.65) |
+| Benchmark – Hibrit | **%99.63** (268/269) |
+| Kör test: veri setinde olmayan 28 cümle, 32 kelime – ilk ölçüm | **29/32 (%90.6)** |
+| Kör test – örneklere göre yapılan düzeltmelerden sonra | 30/32 (%93.8) |
+| Görülmemiş Set 1: 50 cümle, 66 kelime (düzeltmelerden sonra) | 65/66 (%98.5) |
 | Uçtan uca test: 32 ham cümle, hedefleri sistem kendisi buluyor | 32/32 |
-| Regresyon testi | 39/39 |
-| Metni yanlış yönde değiştiren karar (tüm görülmemiş testler) | 0 |
+| Regresyon testi | 40/40 |
+
+**Sonuçları yorumlarken:** Benchmark'taki 269 örnek, eğitimde en iyi dönemin (epoch) seçildiği doğrulama kümesidir; bu yüzden %99.63 bağımsız bir test başarısı değildir. Benchmark'ta hedef kelimeler önceden işaretli verilir, yani yalnızca anlam sınıflandırmayı ölçer. Ham metinden hedef bulma ve metin dönüştürme uçtan uca testte ölçülür. Model seçiminden bağımsız gösterge kör testin ilk ölçümüdür (%90.6); güncel `gorulmemis_test.py` düzeltme sonrası sonucu (%93.8) üretir. Düzeltmelerden sonra iki görülmemiş sette de metni yanlış anlama çeviren karar görülmemiştir; testler ayrıca çıktıda köke yapışmamış kopuk ek olup olmadığını da denetler.
 
 ![Yöntem karşılaştırması](docs/yontem_karsilastirma.png)
 
@@ -92,7 +94,9 @@ Python 3.9 ve transformers 4.57 ile test edildi.
 
 ## Veri seti
 
-Hedef kelimeler için etiketli, erişilebilir hazır bir Türkçe veri seti bulunamadığından veri seti bu proje kapsamında oluşturuldu. **Cümleler Gemini ve ChatGPT ile üretildi**; kişisel bilgi içermez. Nihai veri seti `new_veri_seti_v4_tgt.csv`: 1.405 satır, 1.173 farklı cümle, 21 anlam etiketi. Bir cümle birden fazla hedef kelime içerebildiği için eğitim/test bölmesi cümle bazlı gruplu yapılır (`veri_bolme.py`).
+Hedef kelimeler için etiketli, erişilebilir hazır bir Türkçe veri seti bulunamadığından veri seti bu proje kapsamında oluşturuldu. **Cümleler Gemini ve ChatGPT ile üretildi**; kişisel bilgi içermez. Nihai veri seti `new_veri_seti_v4_tgt.csv`: 1.405 satır, 1.173 farklı cümle, 21 anlam etiketi. Bir cümle birden fazla hedef kelime içerebildiği için eğitim/doğrulama bölmesi cümle bazlı gruplu yapılır (`veri_bolme.py`). Ayrı bir test kümesi ayrılmamıştır.
+
+**Bilinen veri hatası:** v4 veri setinde aynı işaretli kelimeye iki farklı etiket verilmiş 2 grup vardır (CSV satırları 1294/1296 “ben”, 1306/1308 “ama”; dördü de eğitim kümesinde). Yayımlanan model bu hâliyle eğitildiği ve sonuçların yeniden üretilebilmesi için v4 değiştirilmemiştir; düzeltme bir sonraki veri sürümünde yapılacaktır.
 
 ## Kaynaklar
 

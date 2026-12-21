@@ -16,7 +16,7 @@ import pandas as pd
 import zeyrek
 from transformers import AutoTokenizer
 
-from analiz_motoru import metni_analiz_et
+from analiz_motoru import kopuk_ek_bul, metni_analiz_et
 from model_wsd import BertForTargetWSD
 
 # (girdi, beklenen sesçil çıktı, açıklamalıda OLMALI, açıklamalıda OLMAMALI)
@@ -111,6 +111,7 @@ def main():
             hatalar.append(f"sesçil farklı -> beklenen: {beklenen_sescil}")
         hatalar += [f"açıklamalıda yok: '{p}'" for p in acik_olmali if p not in sonuc["aciklamali"]]
         hatalar += [f"açıklamalıda olmamalı: '{p}'" for p in acik_olmamali if p in sonuc["aciklamali"]]
+        hatalar += [f"kopuk ek ({mod}): '{e}'" for mod in ("sescil", "aciklamali") for e in kopuk_ek_bul(girdi, sonuc[mod])]
         bulunanlar = [f"{k[0]}→{k[1]}" for k in sonuc["kararlar"]]
         isaret = "✅" if not hatalar else "❌"
         gecen += not hatalar

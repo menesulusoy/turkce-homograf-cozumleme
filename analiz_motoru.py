@@ -109,11 +109,15 @@ def akilli_ek_birlestirici(eski_kok, yeni_kok, orjinal_kelime):
             "indeki": "nın elindeki", "inde": "nın elinde",
             "inden": "nın elinden", "leri": "lar", "ler": "lar"
         }
-        return "yabancı" + (yabanci_ekler.get(ek) if ek in yabanci_ekler else (" " + ek)) + kesme_eki
+        if ek not in yabanci_ekler:
+            return None  # Tanınmayan ek: kelimeyi bozmak yerine olduğu gibi bırak
+        return "yabancı" + yabanci_ekler[ek] + kesme_eki
 
     if yeni_kok in ("yaz mevsimi", "yaz mevsiminde"):
         ozel_ekler = {"ı": "ni", "a": "ne", "ın": "nin", "da": "nde", "dan": "nden", "lar": "leri"}
-        return "yaz mevsimi" + (ozel_ekler.get(ek) if ek in ozel_ekler else (" " + ek)) + kesme_eki
+        if ek not in ozel_ekler:
+            return None  # "Yazları" gibi tanınmayan ek: "Yaz mevsimi ları" üretmek yerine kelimeyi koru
+        return "yaz mevsimi" + ozel_ekler[ek] + kesme_eki
 
     if yeni_kok == "cilt beni":
         ozel_ekler = {
@@ -121,7 +125,9 @@ def akilli_ek_birlestirici(eski_kok, yeni_kok, orjinal_kelime):
             "de": "cilt beninde", "den": "cilt beninden",
             "ler": "cilt benleri", "leri": "cilt benlerini", "lerim": "cilt benlerim"
         }
-        return ozel_ekler.get(ek, "cilt beni " + ek) + kesme_eki
+        if ek not in ozel_ekler:
+            return None  # Tanınmayan ek: kelimeyi koru
+        return ozel_ekler[ek] + kesme_eki
 
     if yeni_kok in ("canlı olarak", "hayatta"):
         return yeni_kok + kesme_eki
@@ -163,6 +169,16 @@ def akilli_ek_birlestirici(eski_kok, yeni_kok, orjinal_kelime):
         if yeni_ek[0].lower() not in ['y', 'n', 's', 'ş']: yeni_ek = "y" + yeni_ek
 
     return yeni_kok + yeni_ek + ki_eki + kesme_eki
+
+# Test yardımcısı: ek birleştiricinin köke yapıştıramayıp boşlukla bıraktığı kopuk ekleri bulur
+# (ör. "Yaz mevsimi ları"). Girdide zaten ayrı kelime olarak geçenler sayılmaz.
+KOPUK_EKLER = {"ı", "i", "u", "ü", "a", "e", "ın", "in", "un", "ün", "da", "de", "ta", "te", "dan", "den",
+               "lar", "ler", "ları", "leri", "ların", "lerin", "larda", "lerde", "nın", "nin", "nda", "nde",
+               "ndan", "nden", "yı", "yi", "ya", "ye", "sı", "si", "su", "sü", "ki", "ım", "im", "ımız", "imiz"}
+
+def kopuk_ek_bul(orjinal, cikti):
+    girdi = {w.lower() for w in re.findall(r"\w+", orjinal)}
+    return [w for w in re.findall(r"\w+", cikti) if w.lower() in KOPUK_EKLER and w.lower() not in girdi]
 
 def buyuk_harf_uyarla(orjinal, yeni):
     if orjinal.istitle():
@@ -448,7 +464,12 @@ def metni_analiz_et(metin, tokenizer, model, analyzer, guven_esigi=GUVEN_ESIGI):
                         loglar.append(f"🔄 AÇIKLAMALI: '{kelime}' -> `{tahmin}` -> '{acik_sonuc}' | Güven: {guven_str} | POS: [{pos_str}]")
                         continue
 
-                    acik_sonuc = buyuk_harf_uyarla(kelime, akilli_ek_birlestirici(bulunan_kok, yeni_kok_e, kelime))
+                    birlesik = akilli_ek_birlestirici(bulunan_kok, yeni_kok_e, kelime)
+                    if birlesik is None:
+                        aciklamali_kelimeler.append(kelime)
+                        loglar.append(f"✅ AÇIKLAMALI KORUNDU (ek birleştirilemedi): '{kelime}' -> `{tahmin}` | Güven: {guven_str}")
+                        continue
+                    acik_sonuc = buyuk_harf_uyarla(kelime, birlesik)
                     aciklamali_kelimeler.append(acik_sonuc)
                     loglar.append(f"🔄 AÇIKLAMALI: '{kelime}' -> `{tahmin}` -> '{acik_sonuc}' | Güven: {guven_str} | POS: [{pos_str}]")
 

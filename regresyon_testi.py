@@ -16,7 +16,7 @@ import sys
 import zeyrek
 from transformers import AutoTokenizer
 
-from analiz_motoru import GUVEN_ESIGI, metni_analiz_et
+from analiz_motoru import GUVEN_ESIGI, kopuk_ek_bul, metni_analiz_et
 from model_wsd import BertForTargetWSD
 
 TESTLER = [
@@ -50,6 +50,8 @@ TESTLER = [
     ("Tarifte bir bardak kar suyu vardı.", ["kar suyu"], [], ["kâr"]),
     ("Kâr amacı gütmeyen dernek amacına ulaştı.", ["Kâr amacı", "amacına"], [], ["âmâ"]),
     ("Hala ile yeğen arasındaki bağ güçlüydü.", ["Hala ile"], [], ["Hâlâ"]),
+    # --- ek birleştirici: tanınmayan ekte kelime korunmalı, "Yaz mevsimi ları" gibi bozuk çıktı olmamalı ---
+    ("Yazları dedemin köyüne giderdik.", ["Yazları dedemin"], ["Yazları dedemin"], []),
     ("Sağlık bakanlığı yeni yüzey temizliği kuralları yazdı.", ["Sağlık", "yüzey"], ["Sağlık", "yüzey"], ["Hayatta", "surat"]),
     ("Bu yaz ona mektup yaz!", ["mektup yaz!"], ["Bu yaz mevsiminde ona"], []),
     ("Hala yeğenlerini çok severdi.", ["Hala yeğenlerini"], [], ["Hâlâ"]),
@@ -85,6 +87,8 @@ def main():
         hatalar += [f"sesçilde yok: '{p}'" for p in sescil_olmali if p not in sonuc["sescil"]]
         hatalar += [f"açıklamalıda yok: '{p}'" for p in acik_olmali if p not in sonuc["aciklamali"]]
         hatalar += [f"sesçilde olmamalı: '{p}'" for p in sescil_olmamali if p in sonuc["sescil"]]
+        # Tam cümle denetimi: anlam doğru olsa bile ek birleştirme bozuk çıktı üretmemeli
+        hatalar += [f"kopuk ek ({mod}): '{e}'" for mod in ("sescil", "aciklamali") for e in kopuk_ek_bul(cumle, sonuc[mod])]
         belirsizler = [k for k in sonuc["kararlar"] if not k[3]]
         belirsiz_toplam += len(belirsizler)
 

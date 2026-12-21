@@ -21,7 +21,7 @@ import pandas as pd
 import zeyrek
 from transformers import AutoTokenizer
 
-from analiz_motoru import GUVEN_ESIGI, metni_analiz_et
+from analiz_motoru import GUVEN_ESIGI, kopuk_ek_bul, metni_analiz_et
 from model_wsd import BertForTargetWSD
 
 # Metni değiştiren etiketler (yanlışsa anlam bozulur)
@@ -124,7 +124,7 @@ TESTLER_KOR = [
 
 def calistir(set_adi, TESTLER, tokenizer, model, analyzer, veri_cumleleri):
     print(f"\n========== {set_adi} ==========")
-    toplam = dogru = zararli = belirsiz = kural_korudu = 0
+    toplam = dogru = zararli = belirsiz = kural_korudu = bozuk_cikti = 0
     satirlar = []
     sure = 0.0
     for cumle, beklenenler in TESTLER:
@@ -133,6 +133,10 @@ def calistir(set_adi, TESTLER, tokenizer, model, analyzer, veri_cumleleri):
         sonuc = metni_analiz_et(cumle, tokenizer, model, analyzer)
         sure += time.time() - t0
         kararlar = list(sonuc["kararlar"])
+        # Tam cümle denetimi: anlam etiketi doğru olsa bile ek birleştirme bozuk metin üretebilir
+        kopuk = kopuk_ek_bul(cumle, sonuc["sescil"]) + kopuk_ek_bul(cumle, sonuc["aciklamali"])
+        if kopuk:
+            bozuk_cikti += 1
         for kelime, beklenen in beklenenler:
             toplam += 1
             eslesen = next((k for k in kararlar if k[0] == kelime), None)
@@ -150,7 +154,10 @@ def calistir(set_adi, TESTLER, tokenizer, model, analyzer, veri_cumleleri):
                 kararlar.remove(eslesen)
                 _, tahmin, guven, uygulandi = eslesen
                 if tahmin == beklenen:
-                    if uygulandi:
+                    if uygulandi and kopuk:
+                        zararli += 1
+                        durum = f"ETİKET DOĞRU AMA ÇIKTI BOZUK {kopuk}"
+                    elif uygulandi:
                         dogru += 1
                         durum = "DOĞRU"
                     else:
@@ -179,7 +186,7 @@ def calistir(set_adi, TESTLER, tokenizer, model, analyzer, veri_cumleleri):
     df = pd.DataFrame(satirlar)
     print(df[["kelime", "beklenen", "tahmin", "guven", "durum"]].to_string())
     print(f"\nCümle: {len(TESTLER)} | Hedef kelime: {toplam} | Ort. süre/cümle: {sure/len(TESTLER):.2f} sn")
-    print(f"Doğru: {dogru}/{toplam} (%{dogru/toplam*100:.1f}) | Zararlı yanlış: {zararli} | Belirsiz bırakılan: {belirsiz} | Kural katmanında karar: {kural_korudu}")
+    print(f"Doğru: {dogru}/{toplam} (%{dogru/toplam*100:.1f}) | Zararlı yanlış: {zararli} | Belirsiz bırakılan: {belirsiz} | Kural katmanında karar: {kural_korudu} | Bozuk çıktılı cümle: {bozuk_cikti}")
     print("\nSorunlu satırlar:")
     print(df[~df["durum"].isin(["DOĞRU", "KURAL"])][["cumle", "kelime", "beklenen", "tahmin", "guven", "durum", "sescil", "aciklamali"]].to_string())
     df.insert(0, "set", set_adi)

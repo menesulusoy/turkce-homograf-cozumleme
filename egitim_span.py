@@ -37,9 +37,10 @@ label2id = {lbl: i for i, lbl in enumerate(etiketler)}
 id2label = {i: lbl for i, lbl in enumerate(etiketler)}
 df["label"] = df["baglam_etiketi"].map(label2id)
 
-# Cümle bazlı gruplu %80 / %20 ayrım — aynı cümle hem train hem testte olamaz
+# Cümle bazlı gruplu %80 / %20 eğitim/doğrulama ayrımı — aynı cümle iki kümede birden olamaz.
+# Not: en iyi epoch bu doğrulama kümesine göre seçilir ve benchmark_span.py de aynı kümeyi kullanır (ayrı test kümesi yok).
 train_df, val_df = gruplu_bol(df)
-print(f"Orijinal Eğitim: {len(train_df)} | İzole Test: {len(val_df)} | Sınıf sayısı: {len(etiketler)}")
+print(f"Orijinal Eğitim: {len(train_df)} | Doğrulama: {len(val_df)} | Sınıf sayısı: {len(etiketler)}")
 
 # 2. TOKENIZER + ÖZEL [TGT] TOKENLARI
 model_adi = "dbmdz/bert-base-turkish-cased"

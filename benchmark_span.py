@@ -16,9 +16,9 @@ nltk.download('punkt', quiet=True)
 veri_dosyasi = VERI_DOSYASI
 df = pd.read_csv(veri_dosyasi)
 
-# egitim_span.py ile birebir aynı, cümle bazlı gruplu test seti
+# egitim_span.py ile birebir aynı, cümle bazlı gruplu doğrulama kümesi (en iyi epoch da bu kümeye göre seçildi; bağımsız test değildir)
 _, test_df = gruplu_bol(df)
-print(f"Veri seti: {veri_dosyasi} | Test örneği sayısı: {len(test_df)}")
+print(f"Veri seti: {veri_dosyasi} | Doğrulama (benchmark) örneği sayısı: {len(test_df)}")
 
 model_yolu = "./berturk_span_model_v4"
 tokenizer = AutoTokenizer.from_pretrained(model_yolu)
