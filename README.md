@@ -70,7 +70,7 @@ Python 3.9 ve transformers 4.57 ile test edildi.
 | Komut | Ne yapar |
 |---|---|
 | `py -m streamlit run app.py` | Arayüzü açar (seslendirme için internet gerekir) |
-| `py regresyon_testi.py` | 39 zorlayıcı cümleyi kontrol eder; bir değişiklik bir şeyi bozdu mu gösterir |
+| `py regresyon_testi.py` | 40 zorlayıcı cümleyi kontrol eder; bir değişiklik bir şeyi bozdu mu gösterir |
 | `py uctan_uca_test.py` | 32 ham cümle: hedef bulma + karar + düzenleme |
 | `py gorulmemis_test.py` | Veri setinde olmayan cümlelerle kelime düzeyinde ölçüm |
 | `py benchmark_span.py` | Kural tabanlı / saf model / hibrit karşılaştırması |
@@ -109,4 +109,4 @@ Hedef kelimeler için etiketli, erişilebilir hazır bir Türkçe veri seti bulu
 - Seslendirme gTTS kullanır ve internet bağlantısı gerektirir. Bağlantı yoksa metin çıktıları yine görünür, uygulama uyarı verir.
 - Sistem sadece 10 hedef kelimeyi ve 21 anlamı kapsar. "sağ ol" (teşekkür) ve "eldeki" (mevcut) gibi listede olmayan anlamlar kalıp olarak korunur.
 - Benchmark skorunun yüksek olmasında, veri artırma ile üretilmiş birbirine benzer cümlelerin payı olabilir. Genelleme için kör test sonucu (%90.6) daha gerçekçi bir göstergedir.
-- Veri setinde bilinen bir etiket hatası var: "Sağ kalan ama bir hastaya…" cümlesindeki "ama", bağlaç olarak etiketlenmiş ama aslında âmâ.
+- Veri setinde çelişkili etiketlenmiş 2 grup (4 satır) vardır; ayrıntı "Veri seti" bölümündedir.
