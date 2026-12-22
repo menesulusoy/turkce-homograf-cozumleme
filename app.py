@@ -160,7 +160,7 @@ with st.sidebar:
         "(21 anlam)\n\n"
         "**Mimari:** Zeyrek morfolojik analiz → kalıp/deyim koruma → Target-Span BERTurk → "
         "POS ve bağlam kuralları → güven eşiği → ek birleştirici → gTTS\n\n"
-        "**Sonuçlar:** benchmark %99.63 · kör test %90.6 · uçtan uca test 32/32"
+        "**Sonuçlar:** benchmark (doğrulama kümesi) %100 · kör test %90.6 · gerçek cümleler %95.0 · uçtan uca test 32/32"
     )
 
 # ---------------------------------------------------------------- girdi
