@@ -1,7 +1,8 @@
 """Doğal metin testi: insanların yazdığı 2 x 120 cümlede (10 kelime x 12 cümle) kelime düzeyinde değerlendirme.
 
   SET 1: hataları incelendi ve deyim koruması buna göre eklendi (ilk ölçüm 111/120).
-  SET 2: deyim koruması bittikten sonra, sistem değiştirilmeden bir kez ölçüldü (115/120; koruma eklenmeden önceki sistem 111/120).
+  SET 2: deyim koruması bittikten sonra, sistem değiştirilmeden bir kez ölçüldü (v4 modeliyle 115/120, koruma yokken 111/120).
+         Yeniden eğitilen v5 modeliyle 114/120, koruma yokken 112/120.
 
 Kullanım:   py dogal_metin_testi.py
 
@@ -32,7 +33,7 @@ ELLE_ZARARLI = {87}
 
 
 def main():
-    yol = "./berturk_span_model_v4"
+    yol = "./berturk_span_model_v5"
     tokenizer = AutoTokenizer.from_pretrained(yol)
     model = BertForTargetWSD.from_pretrained(yol)
     model.eval()

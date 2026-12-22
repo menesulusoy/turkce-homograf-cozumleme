@@ -93,13 +93,13 @@ TESTLER = [
 
 
 def main():
-    model_yolu = "./berturk_span_model_v4"
+    model_yolu = "./berturk_span_model_v5"
     tokenizer = AutoTokenizer.from_pretrained(model_yolu)
     model = BertForTargetWSD.from_pretrained(model_yolu)
     model.eval()
     analyzer = zeyrek.MorphAnalyzer()
 
-    veri = pd.read_csv("new_veri_seti_v4_tgt.csv")
+    veri = pd.read_csv("new_veri_seti_v5_tgt.csv")
     veri_cumleleri = set(veri["orjinal_cumle"].str.lower().str.strip())
 
     gecen = 0

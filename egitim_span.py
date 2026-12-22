@@ -204,7 +204,7 @@ def compute_metrics(eval_pred):
     }
 
 training_args = TrainingArguments(
-    output_dir="./berturk_span_v4_checkpoints",
+    output_dir="./berturk_span_v5_checkpoints",
     eval_strategy="epoch",
     save_strategy="epoch",
     learning_rate=3e-5,
@@ -234,7 +234,7 @@ trainer = Trainer(
 
 trainer.train()
 
-cikti_klasoru = "./berturk_span_model_v4"
+cikti_klasoru = "./berturk_span_model_v5"
 trainer.save_model(cikti_klasoru)
 tokenizer.save_pretrained(cikti_klasoru)
 print(f"\nKontrastif Target-Span WSD modeli kaydedildi: {cikti_klasoru}")

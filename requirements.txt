@@ -16,5 +16,5 @@ pandas>=2.0
 numpy>=1.24
 
 # Test bölmesi scikit-learn sürümüne göre değişir. 1.5–1.7 bu projedeki
-# bölmeyi (269 satırlık benchmark testi, %99.63) birebir üretir. (1.7, Python 3.10+ ister; 3.9'da 1.6 kurulur.)
+# bölmeyi (269 satırlık doğrulama kümesi) birebir üretir. (1.7, Python 3.10+ ister; 3.9'da 1.6 kurulur.)
 scikit-learn>=1.5,<1.8

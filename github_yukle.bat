@@ -45,8 +45,8 @@ echo.
 echo === TAMAM ===
 echo Son adim: model dosyasini yukleyin.
 echo   1) %REPO_URL:.git=%/releases/new adresini acin
-echo   2) Tag: v1.0, Baslik: "Egitilmis model (v4)"
-echo   3) "berturk_span_model_v4\model.safetensors" dosyasini sayfaya surukleyin ve "Publish release" deyin
+echo   2) Tag: v2.0, Baslik: "Egitilmis model (v5)"
+echo   3) "berturk_span_model_v5\model.safetensors" dosyasini sayfaya surukleyin ve "Publish release" deyin
 echo.
 start "" "%REPO_URL:.git=%/releases/new"
 pause

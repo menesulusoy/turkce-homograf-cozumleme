@@ -226,7 +226,7 @@ hala,Sağ kolumla yüz adet dambıl kaldırdıktan sonra el bileğimde bir ağr�
 yuz,Sunucuya [TGT] yüz [/TGT] adet yeni imaj yükledim ama eldeki veriler hala tam olarak kar sağlamadı.,sayi,eylem_yuzmek,sayi,sayi
 adet,Sunucuya yüz [TGT] adet [/TGT] yeni imaj yükledim ama eldeki veriler hala tam olarak kar sağlamadı.,sayi_tane,sayi_tane,sayi_tane,sayi_tane
 ama,Sunucuya yüz adet yeni imaj yükledim [TGT] ama [/TGT] eldeki veriler hala tam olarak kar sağlamadı.,baglac_fakat,baglac_fakat,baglac_fakat,baglac_fakat
-el,Sunucuya yüz adet yeni imaj yükledim ama [TGT] eldeki [/TGT] veriler hala tam olarak kar sağlamadı.,organ,organ,yabanci_baskasi,yabanci_baskasi
+el,Sunucuya yüz adet yeni imaj yükledim ama [TGT] eldeki [/TGT] veriler hala tam olarak kar sağlamadı.,organ,organ,organ,organ
 hala,Sunucuya yüz adet yeni imaj yükledim ama eldeki veriler [TGT] hala [/TGT] tam olarak kar sağlamadı.,henuz_zaman,akraba,henuz_zaman,henuz_zaman
 kar,Sunucuya yüz adet yeni imaj yükledim ama eldeki veriler hala tam olarak [TGT] kar [/TGT] sağlamadı.,finansal_kazanc,hava_olayi,finansal_kazanc,finansal_kazanc
 sag,Okçu karakterim [TGT] sağ [/TGT] eline yüz adet ok aldı ama kar fırtınasında hedefi hala göremiyordu.,yon_sol_zitti,yon_sol_zitti,yon_sol_zitti,yon_sol_zitti

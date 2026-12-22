@@ -20,7 +20,7 @@ df = pd.read_csv(veri_dosyasi)
 _, test_df = gruplu_bol(df)
 print(f"Veri seti: {veri_dosyasi} | Doğrulama (benchmark) örneği sayısı: {len(test_df)}")
 
-model_yolu = "./berturk_span_model_v4"
+model_yolu = "./berturk_span_model_v5"
 tokenizer = AutoTokenizer.from_pretrained(model_yolu)
 model = BertForTargetWSD.from_pretrained(model_yolu)
 model.eval()
@@ -196,7 +196,7 @@ for _, row in test_df.iterrows():
     })
 
 sonuc_df = pd.DataFrame(kayitlar)
-sonuc_df.to_csv("benchmark_span_v4_sonuclari.csv", index=False, encoding="utf-8-sig")
+sonuc_df.to_csv("benchmark_span_v5_sonuclari.csv", index=False, encoding="utf-8-sig")
 
 def metrikler(isim, y_pred):
     acc = accuracy_score(y_true, y_pred) * 100

@@ -85,7 +85,7 @@ TESTLER = [
 
 
 def main():
-    model_yolu = "./berturk_span_model_v4"
+    model_yolu = "./berturk_span_model_v5"
     print(f"Model: {model_yolu} | Güven eşiği: %{GUVEN_ESIGI*100:.0f}\n")
     tokenizer = AutoTokenizer.from_pretrained(model_yolu)
     model = BertForTargetWSD.from_pretrained(model_yolu)

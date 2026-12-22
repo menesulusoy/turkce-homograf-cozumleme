@@ -53,7 +53,7 @@ def _kutuphaneleri_yukle():
 @st.cache_resource(show_spinner=False)
 def _modeli_yukle():
     AutoTokenizer, BertForTargetWSD, _, _ = _kutuphaneleri_yukle()
-    model_yolu = "./berturk_span_model_v4"
+    model_yolu = "./berturk_span_model_v5"
     tokenizer = AutoTokenizer.from_pretrained(model_yolu)
     model = BertForTargetWSD.from_pretrained(model_yolu)
     model.eval()
@@ -171,7 +171,7 @@ st.caption("Metindeki eş yazımlı kelimelerin anlamını bağlamdan çözer, m
 try:
     tokenizer, model, analyzer, metni_analiz_et = sistemleri_yukle()
 except Exception as hata:
-    st.error("Model yüklenemedi. 'berturk_span_model_v4' klasörünü ve 'model_wsd.py' dosyasını kontrol edin. Ayrıntı:")
+    st.error("Model yüklenemedi. 'berturk_span_model_v5' klasörünü ve 'model_wsd.py' dosyasını kontrol edin. Ayrıntı:")
     st.exception(hata)
     st.stop()
 

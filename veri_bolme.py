@@ -8,7 +8,7 @@ script birebir aynı test setini görür.
 """
 from sklearn.model_selection import StratifiedGroupKFold
 
-VERI_DOSYASI = "new_veri_seti_v4_tgt.csv"
+VERI_DOSYASI = "new_veri_seti_v5_tgt.csv"
 
 
 def gruplu_bol(df, n_splits=5, random_state=42):

@@ -1,6 +1,6 @@
 # Eğitilmiş model ağırlıkları (424 MB, GitHub'ın 100 MB sınırını aşar) -> Releases bölümünden indirilir
-berturk_span_model_v4/model.safetensors
-berturk_span_model_v4/training_args.bin
+berturk_span_model_v5/model.safetensors
+berturk_span_model_v5/training_args.bin
 *checkpoints*/
 
 # Python / ortam
@@ -16,3 +16,7 @@ gorulmemis_test2_sonuclari.csv
 
 # Rapor çalışma dosyaları
 ~$*
+
+# Eski sürüm ve yerel eğitim klasörü (depoya girmez)
+berturk_span_model_v4/
+egitim_v5/
