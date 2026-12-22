@@ -13,7 +13,7 @@ Türkçe metinlerdeki eş yazımlı (homograf) ve çok anlamlı kelimelerin anla
 ## Mimari
 
 1. **Hedef bulma:** Zeyrek morfolojik analizi her kelimenin kökünü çıkarır. Daha uzun, gerçek bir kökle açıklanan kelimeler (amacı → amaç, sağlık, yüzey) hedef sayılmaz.
-2. **Koruma katmanı:** Kalıplar (`sağ salim`, `sağ ol`, `el âlem`, `yüz yüze`), deyimler ve zamirler modele gönderilmez.
+2. **Koruma katmanı:** Kalıplar (`sağ salim`, `sağ ol`, `el âlem`, `yüz yüze`), deyimler (`yüzü güldü`, `el koydu`, `yüz tutmuş`) ve zamirler modele gönderilmez.
 3. **Target-Span BERTurk:** Hedef kelime `[TGT] … [/TGT]` ile işaretlenir, sınıflandırma o kelimenin vektöründen yapılır (`model_wsd.py`).
 4. **Hibrit kurallar:** POS etiketleri ve bağlam kuralları, geçersiz etiketleri maskeler (logit masking).
 5. **Güven eşiği:** Model %80'den az eminse kelimeye dokunulmaz. Yanlış dönüşüm, hiç dönüşüm yapmamaktan daha kötüdür.
@@ -32,7 +32,8 @@ Türkçe metinlerdeki eş yazımlı (homograf) ve çok anlamlı kelimelerin anla
 | Kör test – örneklere göre yapılan düzeltmelerden sonra | 30/32 (%93.8) |
 | Görülmemiş Set 1: 50 cümle, 66 kelime (düzeltmelerden sonra) | 65/66 (%98.5) |
 | Uçtan uca test: 32 ham cümle, hedefleri sistem kendisi buluyor | 32/32 |
-| Regresyon testi | 40/40 |
+| Doğal metin testi: insanların yazdığı, daha önce kullanılmamış 120 cümle (Set 2) | **115/120 (%95.8)** |
+| Regresyon testi | 52/52 |
 
 **Sonuçları yorumlarken:** Benchmark'taki 269 örnek, eğitimde en iyi dönemin (epoch) seçildiği doğrulama kümesidir; bu yüzden %99.63 bağımsız bir test başarısı değildir. Benchmark'ta hedef kelimeler önceden işaretli verilir, yani yalnızca anlam sınıflandırmayı ölçer. Ham metinden hedef bulma ve metin dönüştürme uçtan uca testte ölçülür. Model seçiminden bağımsız gösterge kör testin ilk ölçümüdür (%90.6); güncel `gorulmemis_test.py` düzeltme sonrası sonucu (%93.8) üretir. Düzeltmelerden sonra iki görülmemiş sette de metni yanlış anlama çeviren karar görülmemiştir; testler ayrıca çıktıda köke yapışmamış kopuk ek olup olmadığını da denetler.
 
@@ -70,9 +71,10 @@ Python 3.9 ve transformers 4.57 ile test edildi.
 | Komut | Ne yapar |
 |---|---|
 | `py -m streamlit run app.py` | Arayüzü açar (seslendirme için internet gerekir) |
-| `py regresyon_testi.py` | 40 zorlayıcı cümleyi kontrol eder; bir değişiklik bir şeyi bozdu mu gösterir |
+| `py regresyon_testi.py` | 52 zorlayıcı cümleyi kontrol eder; bir değişiklik bir şeyi bozdu mu gösterir |
 | `py uctan_uca_test.py` | 32 ham cümle: hedef bulma + karar + düzenleme |
 | `py gorulmemis_test.py` | Veri setinde olmayan cümlelerle kelime düzeyinde ölçüm |
+| `py dogal_metin_testi.py` | Derlemlerden seçilen 2 × 120 doğal cümlede ölçüm |
 | `py benchmark_span.py` | Kural tabanlı / saf model / hibrit karşılaştırması |
 | `py egitim_span.py` | Modeli yeniden eğitir (GPU önerilir) → `berturk_span_model_v4/` |
 
@@ -87,6 +89,7 @@ Python 3.9 ve transformers 4.57 ile test edildi.
 | `berturk_span_model_v4/` | Eğitilmiş model |
 | `egitim_span.py`, `benchmark_span.py`, `veri_bolme.py` | Eğitim, değerlendirme, sızıntısız veri bölme |
 | `regresyon_testi.py`, `uctan_uca_test.py`, `gorulmemis_test.py` | Test scriptleri |
+| `dogal_metin_testi.py`, `dogal_metin_testi.csv`, `dogal_metin_testi2.csv` | Doğal metin testi ve etiketli cümleleri |
 | `new_veri_seti_v4_tgt.csv` | Nihai veri seti (1.405 satır) |
 | `benchmark_span_v4_sonuclari.csv` | Benchmark tahminleri |
 
@@ -98,8 +101,22 @@ Hedef kelimeler için etiketli, erişilebilir hazır bir Türkçe veri seti bulu
 
 **Bilinen veri hatası:** v4 veri setinde aynı işaretli kelimeye iki farklı etiket verilmiş 2 grup vardır (CSV satırları 1294/1296 “ben”, 1306/1308 “ama”; dördü de eğitim kümesinde). Yayımlanan model bu hâliyle eğitildiği ve sonuçların yeniden üretilebilmesi için v4 değiştirilmemiştir; düzeltme bir sonraki veri sürümünde yapılacaktır.
 
+## Doğal metin testi
+
+Universal Dependencies Türkçe derlemlerinden (Kenet, Penn, BOUN, IMST, FrameNet, PUD, GB) rastgele seçilen, insanların yazdığı 2 × 120 cümle; her hedef kelime için 12 cümle. Hedef kelimelerdeki `^` işaretleri silindi, etiketler sistem çalıştırılmadan önce belirlendi.
+
+| | Deyim koruması yokken | Deyim koruması varken |
+|---|---|---|
+| Set 1 (hataları incelendi, koruma buna göre yazıldı) | 111/120 (%92.5) | 118/120 (%98.3) |
+| **Set 2 (koruma bittikten sonra ilk kez ölçüldü)** | 111/120 (%92.5) | **115/120 (%95.8)** |
+
+Set 2'de metin hiç değiştirilmeseydi oran %65.8 olurdu. Bozulan kelime sayısı 7'den 3'e indi. Kalan hatalar: "gerçeğin değişik yüzü", "başın sağ olsuna", "bir adet dahi". Bunlara göre sistemde değişiklik yapılmadı.
+
+Cümlelerin lisansı kaynak derlemlere aittir (CC BY-SA; IMST için CC BY-NC-SA 4.0): https://universaldependencies.org
+
 ## Kaynaklar
 
+- Nivre, J. vd. (2020), Universal Dependencies v2, LREC 2020
 - BERTurk: Schweter, S. (2020), `dbmdz/bert-base-turkish-cased` (Hugging Face)
 - Hugging Face Transformers (Wolf vd., 2020), PyTorch, scikit-learn (Pedregosa vd., 2011)
 - Zeyrek (Türkçe morfolojik analiz), NLTK, gTTS, Streamlit

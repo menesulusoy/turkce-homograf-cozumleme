@@ -180,6 +180,38 @@ def kopuk_ek_bul(orjinal, cikti):
     girdi = {w.lower() for w in re.findall(r"\w+", orjinal)}
     return [w for w in re.findall(r"\w+", cikti) if w.lower() in KOPUK_EKLER and w.lower() not in girdi]
 
+# Deyim koruması: (hedef kelime, önceki kelime ya da None, sonraki 1-3 kelimeden biri ya da None)
+# Deyimde kelime gerçek anlamında değildir; "yüzü güldü" -> "suratı güldü" gibi bir değişiklik anlamı bozar.
+DEYIMLER = [(re.compile(h), o and re.compile(o), n and re.compile(n)) for h, o, n in [
+    # yüz: gülmek, kızarmak, ağartmak, vurmak, kapatmak ...
+    (r"yüz\w+", None, r"gül(?!ümse|le)\w+"),                      # yüzü güldü, yüzüne gülen, yüzü hiç gülmedi
+    (r"yüz\w+", None, r"(kızar|ağar|ekşi|asıl|asık|tutma)\w*"),  # yüzü kızardı, yüzünü ağarttı, yüzü tutmadı
+    (r"yüzü(m|n|müz|nüz)?|yüzleri", None, r"(yok|ak|kara)(tu|tur|muş|sa)?"),  # yüzüm yok, yüzü ak
+    (r"yüzü\w*e|yüzlerine", None, r"(vur|kapa|çarp)\w*"),       # yüzüne vurdu, kapıyı yüzüne kapattı
+    (r"yüzü|yüzünü", r"rahat|gün|para|güneş|insan|ekmek|iyilik|huzur", None),  # rahat yüzü görmedi, gün yüzü
+    (r"yüz\w+", r"iç|dış|su|yer|gök|ön|arka|öteki|diğer|öbür", None),  # iç yüzü, su yüzüne: yüzey / taraf anlamı
+    (r"yüzle", r"ne|hangi", None),                              # ne yüzle geldin
+    (r"yüz", None, r"(tut|ver|bul|çevir|göz|kara|akı|kızart)\w*"),  # yıkılmaya yüz tutmuş, yüz verme, yüz karası
+    (r"yüzünün", None, r"akıyla"),
+    # el: "yabancı" sanılabilecek yalın kullanımlar
+    (r"el", None, r"(koy|kon|çek|at(?!eş)|uzat|sık|salla|et(?!ek)|ver|bas|çabuk|yord|birliğ|altı|yazı|bomba|sanat|fener|çanta|kitab|araba|ayak|sürme|kald)\w*"),
+]]
+
+def deyim_mi(kelimeler, i):
+    """Hedef kelime bir deyimin parçasıysa True. "el" ve yalın "yüz" için yalnız hemen sonraki kelimeye bakılır."""
+    kucuk = [k.lower().replace("\u0307", "") for k in kelimeler]
+    pencere = []
+    for k in kucuk[i + 1:i + (2 if kucuk[i] in ("el", "yüz") else 4)]:
+        if not k.isalpha():
+            break  # noktalama: deyim burada biter
+        pencere.append(k)
+    onceki = kucuk[i - 1] if i > 0 else ""
+    for hedef, once, sonra in DEYIMLER:
+        if hedef.fullmatch(kucuk[i]) and (once is None or once.fullmatch(onceki)) and (
+                sonra is None or any(sonra.fullmatch(k) for k in pencere)):
+            return True
+    return False
+
 def buyuk_harf_uyarla(orjinal, yeni):
     if orjinal.istitle():
         return yeni[0].upper() + yeni[1:] if yeni else yeni
@@ -232,8 +264,17 @@ def metni_analiz_et(metin, tokenizer, model, analyzer, guven_esigi=GUVEN_ESIGI):
         "olan", "kalan", "olarak", "bir", "adam", "kadın", "çocuk", "birey", "kişi",
         "yaşlı", "dilenci", "şair", "müzisyen", "ozan", "biri", "birine", "birini"
     }
+    # Cümle başı "Ama" bunlardan önce "âmâ" olabilir ("Ama vatandaşlar için…"): kural uygulanmaz, model karar verir
+    ama_kisi_kokleri = ("olma", "vatandaş", "birey", "kişi", "insan", "kullanıcı", "yolcu", "öğrenci", "çocuk", "adam",
+                        "kadın", "genç", "yaşlı", "hasta", "müşteri", "komşu", "arkadaş", "sporcu", "yazar", "müzisyen")
     # "yaz" + bu kelimeler zaten mevsim olduğunu açıkça söyler
-    yaz_tamlama_ekleri = ("tatil", "ay", "mevsim", "gün", "akşam", "gece", "sabah", "okul", "kamp", "sıcak", "dönem", "sezon", "saati", "transfer", "festival", "konser", "kurs", "indirim", "koleksiyon")
+    yaz_tamlama_ekleri = ("tatil", "ay", "mevsim", "gün", "akşam", "gece", "sabah", "okul", "kamp", "sıcak", "dönem", "sezon", "saati", "transfer", "festival", "konser", "kurs", "indirim", "koleksiyon", "evi", "evler")
+    # Ünlüyle bitse de iyelik eki almamış kelimeler: "Yazın dışarı çıkarım" tamlama değildir ("yazın ortası" tamlamadır)
+    iyelik_olmayanlar = {
+        "dışarı", "içeri", "yukarı", "ileri", "geri", "aynı", "bazı", "hangi", "kendi", "yeni", "eski", "iki", "yedi", "altı",
+        "yirmi", "şimdi", "belki", "sanki", "gibi", "bizi", "sizi", "seni", "beni", "onu", "bunu", "şunu", "bizimki", "su", "bu", "şu",
+        "ona", "buna", "sana", "bana", "daha", "hepsi", "herkesi", "birini", "burada", "orada", "yine", "bile"
+    }
     ben_niteleyicileri = {
         "küçük", "minik", "ufak", "koyu", "siyah", "kahverengi", "büyük", "kocaman",
         "belirgin", "şüpheli", "kabarık", "yeni"
@@ -308,6 +349,12 @@ def metni_analiz_et(metin, tokenizer, model, analyzer, guven_esigi=GUVEN_ESIGI):
                 loglar.append(f"🛡️ KORUNDU (Sebep): '{kelime}'")
                 continue
 
+            if deyim_mi(kelimeler, i):
+                sescil_kelimeler.append(kelime)
+                aciklamali_kelimeler.append(kelime)
+                loglar.append(f"🛡️ KORUNDU (Deyim): '{' '.join(kelimeler[max(i - 1, 0):i + 3])}'")
+                continue
+
             parses = analyzer.analyze(temiz_analiz_kelimesi)
             bulunan_kok = None
             pos_kumesi = set()
@@ -380,7 +427,7 @@ def metni_analiz_et(metin, tokenizer, model, analyzer, guven_esigi=GUVEN_ESIGI):
                 elif ai_hedef_kelimesi == "ama":
                     if "â" in kucuk_kelime or (len(kucuk_kelime) > 3 and not kucuk_kelime.startswith("aması")):
                         izin_verilen_etiketler = ["gorme_engelli"]
-                    elif onceki in (",", ";") and sonraki not in ama_isim_takipcileri:
+                    elif (i == 0 or onceki in (",", ";", "``", '"', "“", "-", "–")) and sonraki not in ama_isim_takipcileri and not sonraki.startswith(ama_kisi_kokleri):
                         izin_verilen_etiketler = ["baglac_fakat"]
                 elif ai_hedef_kelimesi == "adet":
                     if "â" in kucuk_kelime:
@@ -453,10 +500,10 @@ def metni_analiz_et(metin, tokenizer, model, analyzer, guven_esigi=GUVEN_ESIGI):
                          "ını", "ini", "unu", "ünü", "ında", "inde", "unda", "ünde", "ından", "inden", "undan", "ünden")
                     ):
                         yeni_kok_e = "yabancının"  # "el kızıyla" -> "yabancının kızıyla" (tamlama)
-                    elif tahmin == "mevsim" and kucuk_kelime == "yazın" and not sonraki.endswith(
+                    elif tahmin == "mevsim" and kucuk_kelime == "yazın" and (sonraki in iyelik_olmayanlar or not sonraki.endswith(
                         ("sı", "si", "su", "sü", "ı", "i", "u", "ü", "nda", "nde", "nı", "ni", "nu", "nü", "na", "ne", "nın", "nin",
                          "sıyla", "siyle", "suyla", "süyle", "ndan", "nden")
-                    ):
+                    )):
                         # "Yazın köyde kalırız" (zarf) -> "Yaz mevsiminde"; "yazın ortasında" (tamlama) ek birleştiriciye kalır
                         yeni_kok_e = "yaz mevsiminde"
                         acik_sonuc = buyuk_harf_uyarla(kelime, yeni_kok_e)

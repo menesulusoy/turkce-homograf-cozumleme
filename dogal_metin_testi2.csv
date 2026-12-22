@@ -1,0 +1,121 @@
+﻿no,hedef_kok,kelime,beklenen,cumle,kaynak
+1,kar,karı,finansal_kazanc,Bu zarar 273.5 milyon dolar değerindeki önceki yıl karı ile karşılaştırıldı .,UD_Turkish-Penn
+2,kar,kar,finansal_kazanc,"Bay Wynn sağlıklı bir kar yaratacağı konusunda güvenli görünüyor , ancak bazı menkul kıymet analistlerinin bundan şüphe etmektedir .",UD_Turkish-Penn
+3,kar,karmak,listede_yok,Yapı için harç karmak .,UD_Turkish-Kenet
+4,kar,karlar,finansal_kazanc,Bir şirket sözcüsü kapatmaların karlar üstündeki etkileri konusunda tahminde bulunmadı .,UD_Turkish-Penn
+5,kar,Kar,finansal_kazanc,"Kar , bir önceki çeyrekte 1 milyon dolar iken , 5.2 milyon dolardı .",UD_Turkish-Penn
+6,kar,karı,finansal_kazanc,İşletme karı % 5.3 artarak 265.79 milyar Yen'den 279.75 milyar Yen'e çıktı .,UD_Turkish-Penn
+7,kar,kar,hava_olayi,Bir hafta sonra kar çiselemeye başlayınca hoşnutsuzluk iyice arttı .,UD_Turkish-Kenet
+8,kar,karlarında,finansal_kazanc,MCT'nin CFO'su Daniel Akerson şirketin işletme karlarında daha fazla gelişme gördüğünü söyledi .,UD_Turkish-Penn
+9,kar,kar,hava_olayi,Yetkililer yoğun kar yağışı beklediklerini ifade etti .,UD_Turkish-FrameNet
+10,kar,kar,finansal_kazanc,ikinci çeyrekte Vergi kredileri hariç kar %6'nın altında idi .,UD_Turkish-Penn
+11,kar,Karda,hava_olayi,"Karda yürüyüp izini belli etmemek , cümlesiyle tarif edilen bu sinsilik , hedefine asla varamayan adi bir hiledir .",UD_Turkish-Kenet
+12,kar,kar,finansal_kazanc,Alışveriş bilimi bize ikna etmekle karlılık arasında çok girift ve ayrılmaz bir bağlantının olduğunu gösterir.,UD_Turkish-IMST
+13,hala,hala,henuz_zaman,Ama Mr. Rose 9000'e hala ciddi olarak bakıyor .,UD_Turkish-Penn
+14,hala,hala,henuz_zaman,İşlemeli yün çorapları ve galoşları hala ayağında idi .,UD_Turkish-Kenet
+15,hala,hala,henuz_zaman,"Dün gün sonuna doğru , IPO hala açıktı .",UD_Turkish-Penn
+16,hala,hala,henuz_zaman,"Çenesine doğru sivrilen armudi bir yüzü , ince bir burnu , hala beyaz ve düzgün dişleri vardı .",UD_Turkish-Kenet
+17,hala,hala,henuz_zaman,Yine de kesin ve tam bir ayrım hala zor .,UD_Turkish-Penn
+18,hala,hala,henuz_zaman,"Allaha şükür , Türk halkı kendi diline , dinine , örf ve âdetlerine hala bağlıdır .",UD_Turkish-Kenet
+19,hala,hala,henuz_zaman,Mevsimin ilerlemiş olmasına karşın hala direnen bir iki gelincik ve papatya .,UD_Turkish-Kenet
+20,hala,hala,henuz_zaman,O ve babası hala her yaz İzlanda'da somon için sinek balıkçılığıyla vakit geçiriyor .,UD_Turkish-Penn
+21,hala,hala,henuz_zaman,Ne diyor Onat: Takvimler hala o günü gösteriyormuşçasına hissedersin ama o gün o gün değildir.,UD_Turkish-BOUN
+22,hala,Hala,henuz_zaman,Hala fon grupları kendini riske atmıyor .,UD_Turkish-Penn
+23,hala,hala,henuz_zaman,"Dünya boykot ederken ve İsrail kuşatırken, Hamas iktidardaydı (ve hala iktidarda).",UD_Turkish-BOUN
+24,hala,hala,henuz_zaman,Naci Bey hala sınıfa bakıyordu.,UD_Turkish-IMST
+25,ama,Ama,baglac_fakat,Ama şimdi o anlatmak istediklerimi nasıl anlatacağımı bilmiyorum.,UD_Turkish-IMST
+26,ama,Ama,baglac_fakat,Ama cihaz ışıklandırmaktan çok karartıyor .,UD_Turkish-Penn
+27,ama,Ama,baglac_fakat,Ama benim hissettiklerimi hissedemezler! diye bağırdım.,UD_Turkish-IMST
+28,ama,ama,baglac_fakat,Bu boyun bağı eskimiş ama bugünlük yasak savar .,UD_Turkish-Kenet
+29,ama,Ama,baglac_fakat,Ama ne kovulmuş ne de dövülmüştü .,UD_Turkish-Kenet
+30,ama,ama,baglac_fakat,Kendini topladı ama fena yerinden gagayı yedi sanırım .,UD_Turkish-Kenet
+31,ama,Ama,baglac_fakat,Ama sonra gürültü bir kükremeye dönüştü .,UD_Turkish-Penn
+32,ama,Ama,baglac_fakat,Ama hiçbir arkadaş böyle işlerde oyunbozanlığı kabul etmezdi .,UD_Turkish-Kenet
+33,ama,Ama,baglac_fakat,Ama o bir şey yapmamıştı ki onun hiç kabahati yoktu .,UD_Turkish-Kenet
+34,ama,ama,baglac_fakat,Aslında Filistin'de bazı şeyleri öğrendik ama umduğumuz beklediğimiz birçok şeyi de öğrenemedik.,UD_Turkish-BOUN
+35,ama,ama,baglac_fakat,Bu yazarın bir de Fransızca kitabını almıştım ama sıkılmış bırakıvermiştim .,UD_Turkish-FrameNet
+36,ama,Ama,baglac_fakat,Ama çoğunun teorileri tartışılır olmaktan çıkmıştı...,UD_Turkish-IMST
+37,adet,adet,sayi_tane,Embriyo yalnızca bir yığın sekiz adet aynı hücreye kadar ilerlemeye devam etti .,UD_Turkish-Penn
+38,adet,adet,sayi_tane,"bir başkan yardımcısı olan James A. Toney , 28 Ağustos'ta 1.500 adet pay sattı .",UD_Turkish-Penn
+39,adet,adet,sayi_tane,Lüks sınıf otomobil üreticisi geçen yıl Birleşik Devletler'de 1214 adet otomobil sattı .,UD_Turkish-Penn
+40,adet,adet,sayi_tane,"Cafe Armani'de kapuçino içmek zorunda olduğum karşılıklı, bir adet dahi Botoks Kadını yok hayatımda.",UD_Turkish-BOUN
+41,adet,adet,sayi_tane,"Artık , gelecek 3-4 yıl içinde 1.200 adet pozisyon daha azaltacağını söyledi .",UD_Turkish-Penn
+42,adet,adetlik,sayi_tane,"Dünkü 117.2 milyon adetlik hisse hacmi , geçen haftanın yaklaşık 177 milyonluk cızırtılı ortalamasının çok altındaydı .",UD_Turkish-Penn
+43,adet,adet,sayi_tane,- 10 adet kol düğmesi,UD_Turkish-BOUN
+44,adet,adet,sayi_tane,"İşte benim bu uyanıklık tecrübelerimin birisi, evin garajına yerleştirmiş olduğum seksen adet yüksek alkollü şişenin bir akşam ardı ardına bomba gibi patlayarak paramparça olmalarıyla sonlandı.",UD_Turkish-BOUN
+45,adet,adetle,sayi_tane,Kasa tipine bakıldığında binekte 84 bin 112 adetle hatchback birinci sırada.,UD_Turkish-BOUN
+46,adet,adet,gelenek_regl,O günden beri Göktürklerde adet olmuştur.,UD_Turkish-BOUN
+47,adet,adet,sayi_tane,"Ekim 1988'de , hükümet programları tarafından 40000 adet daha az istihdam gerçekleşti",UD_Turkish-Penn
+48,adet,adet,sayi_tane,Rally's A.B.D. genelinde yaklaşık 160 adet fast-food restoran işletiyor ve bunlara satış yetkisi veriyor .,UD_Turkish-Penn
+49,alem,alemle,evren_toplum_eglence,"Bizim gibi dış alemle münasebetleri aksamış , kendi içine çekilip kendi yağıyla kavrulmak zorunda kalmıştı .",UD_Turkish-Kenet
+50,alem,alemdedirler,evren_toplum_eglence,"İnsana güzel gibi gelen , foyasını ancak gözle görülür şeklin içinde belli eden bir alemdedirler .",UD_Turkish-Kenet
+51,alem,alemime,evren_toplum_eglence,"Oysa biriniz, gerçekten, fiziksel olarak karşılaşsa benimle veya geçse benim alemime, benim yanıma, dayanmaz bedeninizin dünya yapısı buna ve benim tanrısal ışımama.",UD_Turkish-BOUN
+52,alem,alemi,evren_toplum_eglence,"Bir kişinin ahlaklı olması için , o benim dediğim gerçek ahlaka erişebilmesi için bir iç alemi olmalıdır .",UD_Turkish-Kenet
+53,alem,aleme,evren_toplum_eglence,Sanal aleme en çok ilgi kadın ve gençlerden geliyor.,UD_Turkish-BOUN
+54,alem,aleminde,evren_toplum_eglence,"Kendi aleminde kalemle bir şeyler karalar, bazen insan portresi çizer, bazen de süslü yazılar yazardı.",UD_Turkish-BOUN
+55,alem,alemi,evren_toplum_eglence,Bütün ayrıntılarıyla bu alemi zapt etmiş belleği başlıca dayanağıydı .,UD_Turkish-Kenet
+56,alem,alem,evren_toplum_eglence,Her yeni alem bir eski kıyametin mahsulü değil midir ?,UD_Turkish-Kenet
+57,alem,aleminizi,evren_toplum_eglence,Zaten böyle büyüklerin hayatını okurken aleminizi değiştirmemek mümkün değildir.,UD_Turkish-BOUN
+58,alem,Alemin,evren_toplum_eglence,Alemin güpgüzel kızını hiç bırakırlar mı sana ?,UD_Turkish-Kenet
+59,alem,alemlerinde,evren_toplum_eglence,"Dillere destan olan oturak alemlerinde göbeği atan , erkek değil , kadındır .",UD_Turkish-Kenet
+60,alem,alemin,evren_toplum_eglence,"Çocukluk etme , Halis , alemin kulağına gider .",UD_Turkish-Kenet
+61,yüz,yüzüyoruz,eylem_yuzmek,""" Bu iyi bir haber , zira hepimiz Bu suda yüzüyoruz . """,UD_Turkish-Penn
+62,yüz,yüzde,sayi,Yarım greyfurt günlük C vitamini ihtiyacının yüzde altmışını sağlar.,UD_Turkish-BOUN
+63,yüz,Yüze,listede_yok,Yüze gülücülüğün at oynattığı bir aydınlar ortamında küsebilmek bile insanı ödüncülerden ayıran bir nitelik oluyor .,UD_Turkish-Kenet
+64,yüz,yüzünden,listede_yok,İlham eksikliği yüzünden setten kaçan diğer sinemacılar gibi değil.,UD_Turkish-BOUN
+65,yüz,yüzümüze,listede_yok,"Köyde , ondan başka yüzümüze gülen , bize yol gösteren olmadı .",UD_Turkish-Kenet
+66,yüz,yüzünü,surat,Kumral saçlarının çevrelediği çökkün yüzünü eğerek elindeki iğne oyalı kar beyaz mendile uzun uzun sümkürdü .,UD_Turkish-Kenet
+67,yüz,yüzünü,surat,"Devamlı olarak çantasında taşıdığı, benim ona İspanya'dan getirdiğim üzeri dans eden İspanyol dilberleriyle süslü yelpazeyi çıkartmış, terleyen yüzünü ferahlatmaya çalışıyordu.",UD_Turkish-BOUN
+68,yüz,yüz,sayi,"Ülkemizde , elbette yüz binlerce mutlu , sıhhatli , şen , dört başı mamur çocuk var .",UD_Turkish-Kenet
+69,yüz,Yüz,sayi,Yani Yüz Dolara Laptop Şirketi.,UD_Turkish-BOUN
+70,yüz,yüzü,listede_yok,"Hepsi de gerçeğin değişik yüzü olan görüşler, bu evde aynı çatı altında toplanır.",UD_Turkish-BOUN
+71,yüz,yüzü,surat,"Yorgun , yıpranmış , esmerleşmiş gibiydi yüzü , tıraş olmamıştı .",UD_Turkish-Kenet
+72,yüz,yüzden,listede_yok,"Norman benim yakın arkadaşlarımdan biri, bu yüzden onu bu duygusal halde görmek beni çok zorladı.",UD_Turkish-PUD
+73,el,ele,listede_yok,Bay Steinhardt ele geçirme tehdidi oyununa hücum ettiği için pişmanlık duyuyor mu ?,UD_Turkish-Penn
+74,el,elde,listede_yok,"Ayrıca üniversitelerin araştırma fonları, elde ettikleri araştırma verilerini organizasyonlarla paylaşabilirler.",UD_Turkish-BOUN
+75,el,eli,listede_yok,"Poker lafını işitmesin , eli ayağı gevşiyor .",UD_Turkish-Kenet
+76,el,elde,listede_yok,"Bir yıl önceki dönemde , sona erdirilen faaliyetlerden elde edilen net miktar 32.7 milyon Amerikan Doları'nı içeriyor .",UD_Turkish-Penn
+77,el,elleri,organ,İnce ve uzun parmaklı elleri kamçı tutmasını bilmiyor .,UD_Turkish-Kenet
+78,el,elde,listede_yok,"Satışlardan elde edilen paranın çoğu , milyarlarca dolarlık bir tarım reformu programı için ayrıldı .",UD_Turkish-Penn
+79,el,ellerimi,organ,Ben ellerimi üzerine koyabileceğim parayı tercih ederim .,UD_Turkish-Penn
+80,el,ellerimiz,listede_yok,Bu insanlar bu güzel şehirleri kurarken bizim ellerimiz armut mu devşiriyordu ?,UD_Turkish-Kenet
+81,el,elleriyle,organ,Gözlerini kadit elleriyle iyice ovdu .,UD_Turkish-Kenet
+82,el,elleri,organ,"Alayın en önünde de elleri teberli , Bektaşi babaları yer alır .",UD_Turkish-Kenet
+83,el,elinde,listede_yok,Halihazırda ABD çok katlı mağazaların kozmetik tezgahlarında 3 numaralı pozisyonu elinde tutuyor .,UD_Turkish-Penn
+84,el,el,listede_yok,Sessizlikler uzun solukluydu - kimse kımıldamadı veya el kol hareketi yapmadı .,UD_Turkish-Penn
+85,yaz,yazmış,eylem_yazmak,Trabzonspor Galatasaray karşısında tarih yazmış!..,UD_Turkish-BOUN
+86,yaz,yaz,mevsim,Öfkeleri bir yaz fırtınası gibi birdenbire sönüverdi .,UD_Turkish-FrameNet
+87,yaz,yazıp,eylem_yazmak,Her defasında cümleyi bir kâğıda yazıp dışarı çıkıyordu.,UD_Turkish-BOUN
+88,yaz,yazdıklarımın,eylem_yazmak,Ben hem yazar hem de yazdıklarımın editörüydüm .,UD_Turkish-Kenet
+89,yaz,yazıyor,eylem_yazmak,"Salih yazıyor , ben boyuna kopya ediyordum .",UD_Turkish-Kenet
+90,yaz,yaz,mevsim,"Bu yaz , kutlama , kasabanın kış kayak sezonundaki en yoğun haftadan bile daha fazla izleyici topladı .",UD_Turkish-Penn
+91,yaz,yazdığın,eylem_yazmak,Babama yazdığın mektupta eskülabi bir cümle ile geçiştirmişsin .,UD_Turkish-Kenet
+92,yaz,yazdı,eylem_yazmak,"1988 yılının ikinci yarısında , birçok şirket rekor düzeyde benzin ve kimyasal karı yazdı .",UD_Turkish-Penn
+93,yaz,yazı,mevsim,"Burada bir kat tuttum , yazı geçireceğim .",UD_Turkish-FrameNet
+94,yaz,yazdım,eylem_yazmak,"Ertesi gün ""Ölümden Öteye"" diye bir yazı yazdım Milliyet'te.",UD_Turkish-BOUN
+95,yaz,yazdı,eylem_yazmak,"Financial Times (FT), Merkel ile Chirac'ın ittifaka gidip Türkiye için daha zorlu koşullar talep edeceğini yazdı.",UD_Turkish-BOUN
+96,yaz,yazmışlar,eylem_yazmak,Çarşaf kadar bir kâğıda künyemi yazmışlar .,UD_Turkish-Kenet
+97,sağ,sağ,listede_yok,Canın sağ olsun Ayhancım dedi annem.,UD_Turkish-IMST
+98,sağ,sağ,listede_yok,Bütün kadınlar alay alay başın sağ olsuna gittiler .,UD_Turkish-Kenet
+99,sağ,sağa,yon_sol_zitti,""" Artık buharlı trenler kullanılmadığı için elimizde kalan kömürleri de oy için sağa sola dağıtıyorlar.",UD_Turkish-BOUN
+100,sağ,Sağ,yon_sol_zitti,"Sağ elinin parmakları arasındaki siyah renkli , şık bir dolma kalem var .",UD_Turkish-Kenet
+101,sağ,sağ,canli_yasayan,Aliş sağ mı yoksa boğuldu mu ?,UD_Turkish-Kenet
+102,sağ,sağa,yon_sol_zitti,İkimiz de birbirine sarılmış sarhoşlar gibi bir sağa bir sola sendeliyorduk .,UD_Turkish-Kenet
+103,sağ,sağ,yon_sol_zitti,"Futbol sahasının karşısında , sağ tarafta yüksek tel örgüyle çevrilmiş iki tenis kortu bulunuyordu .",UD_Turkish-Kenet
+104,sağ,Sağımızda,yon_sol_zitti,"Sağımızda yürüyen kafile , yolunu değiştirdi .",UD_Turkish-Kenet
+105,sağ,Sağımızdaki,yon_sol_zitti,"Sağımızdaki , yanağından kan damlayan iri Çerkez'i gösterdim .",UD_Turkish-Kenet
+106,sağ,sağ,yon_sol_zitti,"Derenin sağ tarafına yükselen tepenin yamaçları daha hafif eğimli , daha genişti .",UD_Turkish-Kenet
+107,sağ,sağa,yon_sol_zitti,Odanın halısı biraz sağa kaçmış .,UD_Turkish-FrameNet
+108,sağ,sağ,canli_yasayan,Askerlerden beşi intihar eyleminden sağ kurtulurken 16'sı öldü.,UD_Turkish-BOUN
+109,ben,Benim,kisi_zamiri,"Dinleyici ""Bunlar gerçek ama"" deyince, Erdal İnönü ""Benim olmadığım yerde konuşun"" demişti.",UD_Turkish-BOUN
+110,ben,Ben,kisi_zamiri,Ben oldum olası ihtiyarlığın ve ihtiyarlamanın lehindeyim .,UD_Turkish-Kenet
+111,ben,bana,kisi_zamiri,Bunu bana nispet yapıyor .,UD_Turkish-Kenet
+112,ben,benimle,kisi_zamiri,O evde kaldığım sürece kimse benimle tek kelime konuşmadı.,UD_Turkish-GB
+113,ben,bence,kisi_zamiri,Ne var ki bence de soru milyarlıktı.,UD_Turkish-BOUN
+114,ben,Bana,kisi_zamiri,Bana yaptığın bu ziyarette bayramlık esvaplarını giymene ayrıca sevindim .,UD_Turkish-Kenet
+115,ben,beni,kisi_zamiri,"Ne çok korkmuştum, bir daha görmek istemez beni, görse de konuşmaz, konuşsa da bana ben gibi bakmaz, beni kendinden saymaz sanmıştım.",UD_Turkish-IMST
+116,ben,benim,kisi_zamiri,Chat benim için kendimi ifade etmektir...,UD_Turkish-BOUN
+117,ben,Benim,kisi_zamiri,Benim ve kardeşimin mektep veya sokak dönüşü kirliliklerimiz yüzünden içlenirdi .,UD_Turkish-Kenet
+118,ben,Ben,kisi_zamiri,Ben bu metinden o ifadeyi çıkaramadım .,UD_Turkish-FrameNet
+119,ben,ben,kisi_zamiri,Annemin ağzında facialaşan bu vakaya ben biraz şaka karıştırmak istemezdim .,UD_Turkish-Kenet
+120,ben,ben,kisi_zamiri,O zaman da ben kahır yüzünden eriyip bitmiş olacağım .,UD_Turkish-Kenet
